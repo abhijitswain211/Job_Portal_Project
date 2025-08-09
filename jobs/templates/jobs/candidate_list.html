@@ -1,0 +1,9 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+  <h2>Candidates</h2>
+  <ul>
+    {% for c in candidates %}
+      <li>{{ c.username }} — <a href="{% url 'jobs:chat_window' c.id %}">Chat</a></li>
+    {% endfor %}
+  </ul>
+{% endblock %}

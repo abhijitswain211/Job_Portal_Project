@@ -1,0 +1,16 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+  <h2>{{ job.title }} — {{ job.company }}</h2>
+  <p><strong>Location:</strong> {{ job.location }}</p>
+  <div>{{ job.description }}</div>
+  {% if user.is_authenticated and user.profile.role == 'candidate' %}
+    <h3>Apply</h3>
+    <form method="post" action="{% url 'jobs:apply_job' job.id %}">{% csrf_token %}
+      <textarea name="resume_text" placeholder="Paste resume"></textarea>
+      <button type="submit">Apply</button>
+    </form>
+  {% endif %}
+  {% if user.is_authenticated and user.profile.role == 'recruiter' %}
+    <a href="{% url 'jobs:candidate_list' %}">View candidates</a>
+  {% endif %}
+{% endblock %}

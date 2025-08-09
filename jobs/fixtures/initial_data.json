@@ -1,0 +1,11 @@
+[
+  {"model":"auth.user","pk":1,"fields":{"username":"admin","password":"pbkdf2_sha256$260000$dummy$dummy","is_superuser":true,"is_staff":true,"is_active":true,"email":"admin@example.com"}},
+  {"model":"auth.user","pk":2,"fields":{"username":"recruiter1","password":"pbkdf2_sha256$260000$dummy$dummy","is_superuser":false,"is_staff":false,"is_active":true,"email":"recruiter1@example.com"}},
+  {"model":"auth.user","pk":3,"fields":{"username":"candidate1","password":"pbkdf2_sha256$260000$dummy$dummy","is_superuser":false,"is_staff":false,"is_active":true,"email":"candidate1@example.com"}},
+  {"model":"jobs.profile","pk":1,"fields":{"user":1,"role":"admin2","company":"","bio":""}},
+  {"model":"jobs.profile","pk":2,"fields":{"user":2,"role":"recruiter","company":"Acme Inc","bio":"Recruiter at Acme"}},
+  {"model":"jobs.profile","pk":3,"fields":{"user":3,"role":"candidate","company":"","bio":"Looking for roles"}},
+  {"model":"jobs.job","pk":1,"fields":{"recruiter":2,"title":"Software Engineer","company":"Acme Inc","location":"Bangalore","description":"Build web apps","created_at":"2025-08-01T10:00:00","is_active":true}},
+  {"model":"jobs.application","pk":1,"fields":{"job":1,"candidate":3,"resume_text":"Experienced in Python","applied_at":"2025-08-02T12:00:00"}},
+  {"model":"jobs.message","pk":1,"fields":{"sender":2,"receiver":3,"job":1,"text":"Hi, can you tell me about your experience?","timestamp":"2025-08-03T12:00:00","read":false}}
+]

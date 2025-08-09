@@ -1,0 +1,18 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+  <h2>Chat with {{ other.username }}</h2>
+  <div id="chat-box" style="border:1px solid #ddd; height:300px; overflow:auto; padding:10px;"></div>
+  <form id="chat-form">{% csrf_token %}<input type="hidden" id="receiver" value="{{ other.id }}"> <textarea id="msg-text"></textarea><button type="submit">Send</button></form>
+  <script>
+    function fetchMessages(){
+      $.get('{% url "jobs:ajax_get_messages" %}', {other:'{{ other.id }}'}, function(data){
+        var box = $('#chat-box'); box.html('');
+        data.messages.forEach(function(m){ box.append('<div><strong>'+m.sender+':</strong> '+m.text+' <small>'+m.timestamp+'</small></div>'); });
+        box.scrollTop(box[0].scrollHeight);
+      });
+    }
+    $(function(){ fetchMessages(); setInterval(fetchMessages,3000);
+      $('#chat-form').submit(function(e){ e.preventDefault(); var text = $('#msg-text').val(); var receiver = $('#receiver').val(); $.post('{% url "jobs:ajax_send_message" %}',{receiver:receiver,text:text,csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val()}, function(){ $('#msg-text').val(''); fetchMessages(); }); });
+    });
+  </script>
+{% endblock %}
